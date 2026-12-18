@@ -389,10 +389,38 @@
     opacity: .85;
   }
 
+  /* ---------- надпись после того, как телефон исчез ---------- */
+  .after-text {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    text-align: center;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(18px) scale(.96);
+    transition: opacity 1.2s ease .55s, transform 1.2s cubic-bezier(.2, .8, .25, 1) .55s;
+  }
+  .after-text span {
+    display: block;
+    max-width: 360px;
+    font-size: clamp(26px, 7.6vw, 42px);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: #3a2b45;
+    text-shadow: 0 2px 18px rgba(255, 255, 255, .85), 0 10px 34px rgba(255, 150, 190, .35);
+  }
+  .after-chat .after-text { opacity: 1; transform: none; }
+
   @media (prefers-reduced-motion: reduce) {
     .row { animation-duration: .01s; }
     .send.ready { animation: none; }
     .phone { transition-duration: .01s; }
+    .after-text { transition-duration: .01s; transition-delay: 0s; }
   }
 </style>
 </head>
@@ -467,6 +495,7 @@
       <div class="homebar"><i></i></div>
     </div>
   </div>
+  <div class="after-text" id="afterText" aria-hidden="true"><span>Я люблю тебя, солнышко ❤️</span></div>
 </div>
 
 <script>
