@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="gTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e8e8ec"/>
+    </linearGradient>
+    <linearGradient id="gLidL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f7f8"/>
+      <stop offset="1" stop-color="#d8d8de"/>
+    </linearGradient>
+    <linearGradient id="gLidR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9e9ed"/>
+      <stop offset="1" stop-color="#c1c1c8"/>
+    </linearGradient>
+    <linearGradient id="gBodyL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2f2f4"/>
+      <stop offset="1" stop-color="#cdcdd3"/>
+    </linearGradient>
+    <linearGradient id="gBodyR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0e0e4"/>
+      <stop offset="1" stop-color="#aeafb6"/>
+    </linearGradient>
+    <linearGradient id="gRib" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f45252"/>
+      <stop offset=".5" stop-color="#da2026"/>
+      <stop offset="1" stop-color="#9a1116"/>
+    </linearGradient>
+    <linearGradient id="gRibTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f96060"/>
+      <stop offset="1" stop-color="#c81b21"/>
+    </linearGradient>
+    <linearGradient id="gBow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fc6a6a"/>
+      <stop offset=".45" stop-color="#e22429"/>
+      <stop offset="1" stop-color="#96101a"/>
+    </linearGradient>
+    <linearGradient id="gBowDark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d71e24"/>
+      <stop offset="1" stop-color="#8d0e14"/>
+    </linearGradient>
+    <radialGradient id="gShadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#3c2a55" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#3c2a55" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="gTopClip">
+      <polygon points="200,70 350,133 200,197 50,133"/>
+    </clipPath>
+  </defs>
+
+  <ellipse cx="200" cy="352" rx="142" ry="18" fill="url(#gShadow)"/>
+
+  <!-- коробка -->
+  <polygon points="62,167 200,225 200,350 62,292" fill="url(#gBodyL)"/>
+  <polygon points="200,225 338,167 338,292 200,350" fill="url(#gBodyR)"/>
+
+  <!-- крышка -->
+  <polygon points="50,133 200,197 200,225 50,161" fill="url(#gLidL)"/>
+  <polygon points="200,197 350,133 350,161 200,225" fill="url(#gLidR)"/>
+  <polygon points="200,70 350,133 200,197 50,133" fill="url(#gTop)"/>
+
+  <!-- мягкие рёбра -->
+  <polyline points="50,133 200,197 350,133" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="2"/>
+  <line x1="200" y1="197" x2="200" y2="225" stroke="#b6b6bf" stroke-width="1.4"/>
+  <line x1="200" y1="225" x2="200" y2="350" stroke="#9c9ca5" stroke-width="1.4" stroke-opacity=".7"/>
+  <line x1="50" y1="161" x2="200" y2="225" stroke="#c3c3ca" stroke-width="1" stroke-opacity=".6"/>
+  <line x1="200" y1="225" x2="350" y2="161" stroke="#a8a8b1" stroke-width="1" stroke-opacity=".6"/>
+
+  <!-- ленты на верхней грани -->
+  <g clip-path="url(#gTopClip)">
+    <line x1="125" y1="165" x2="275" y2="101.5" stroke="url(#gRibTop)" stroke-width="30"/>
+    <line x1="125" y1="101.5" x2="275" y2="165" stroke="url(#gRibTop)" stroke-width="30"/>
+    <line x1="127" y1="159" x2="273" y2="97" stroke="#ffffff" stroke-opacity=".16" stroke-width="4"/>
+    <line x1="127" y1="107" x2="273" y2="170" stroke="#ffffff" stroke-opacity=".13" stroke-width="4"/>
+  </g>
+
+  <!-- ленты на боковых гранях -->
+  <polygon points="110,158.6 146,174 146,202 110,186.6" fill="url(#gRib)"/>
+  <polygon points="110,186.6 146,202 146,327 110,312" fill="url(#gRib)"/>
+  <polygon points="110,158.6 118,162 118,187 110,186.6" fill="#ffffff" opacity=".14"/>
+  <polygon points="110,186.6 118,190 118,315 110,312" fill="#ffffff" opacity=".14"/>
+  <polygon points="138,198 146,202 146,327 138,323" fill="#000000" opacity=".1"/>
+
+  <polygon points="254,174 290,158.6 290,186.6 254,202" fill="url(#gRib)"/>
+  <polygon points="254,202 290,186.6 290,312 254,327" fill="url(#gRib)"/>
+  <polygon points="282,162 290,158.6 290,186.6 282,190" fill="#ffffff" opacity=".1"/>
+  <polygon points="282,190 290,186.6 290,312 282,315" fill="#ffffff" opacity=".1"/>
+  <polygon points="254,202 262,198 262,323 254,327" fill="#000000" opacity=".12"/>
+
+  <!-- бант -->
+  <ellipse cx="200" cy="140" rx="62" ry="12" fill="#5e0a10" opacity=".14"/>
+
+  <path d="M188 140 C168 158 138 165 108 160 L123 177 C152 179 183 169 199 148 Z" fill="url(#gBowDark)"/>
+  <path d="M212 140 C232 158 262 165 292 160 L277 177 C248 179 217 169 201 148 Z" fill="url(#gBowDark)"/>
+
+  <path d="M198 130 C178 84 118 54 96 82 C76 108 102 140 144 142 C168 143 186 138 198 134 Z" fill="url(#gBow)"/>
+  <path d="M202 130 C222 84 282 54 304 82 C324 108 298 140 256 142 C232 143 214 138 202 134 Z" fill="url(#gBow)"/>
+
+  <path d="M198 132 C184 104 146 88 132 104 C120 118 140 134 168 136 C182 137 192 135 198 133 Z" fill="url(#gBowDark)"/>
+  <path d="M202 132 C216 104 254 88 268 104 C280 118 260 134 232 136 C218 137 208 135 202 133 Z" fill="url(#gBowDark)"/>
+
+  <path d="M104 86 C124 68 166 86 186 114" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="4" stroke-linecap="round"/>
+  <path d="M296 86 C276 68 234 86 214 114" fill="none" stroke="#ffffff" stroke-opacity=".26" stroke-width="4" stroke-linecap="round"/>
+  <path d="M138 108 C150 100 170 106 182 122" fill="none" stroke="#ffffff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+  <path d="M262 108 C250 100 230 106 218 122" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round"/>
+
+  <ellipse cx="200" cy="132" rx="19" ry="17" fill="url(#gBow)"/>
+  <ellipse cx="195" cy="126" rx="8" ry="5.5" fill="#ffffff" opacity=".28"/>
+  <path d="M184 140 C192 146 208 146 216 140" fill="none" stroke="#7d0c12" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+</svg>
