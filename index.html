@@ -601,6 +601,17 @@
     -webkit-user-drag: none;
     pointer-events: none;
   }
+  .ray-slide.ray-pic::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 84px;
+    background: linear-gradient(to top, rgba(0, 0, 0, .5), transparent);
+    pointer-events: none;
+    z-index: 1;
+  }
   .ray-hint {
     position: absolute;
     z-index: 2;
@@ -1144,7 +1155,15 @@
   </section>
   <section class="ray-slide" style="--pic:url('assets/ray-rank.jpg')">
     <img src="assets/ray-rank.jpg" alt="Рэй в прайме — ранг 1" draggable="false">
-    <span class="ray-hint">нажми, чтобы закрыть</span>
+    <span class="ray-hint">нажми, чтобы продолжить</span>
+  </section>
+  <section class="ray-slide ray-pic" style="--pic:url('assets/ray-cat.jpg')">
+    <img src="assets/ray-cat.jpg" alt="Котёнок в игре" draggable="false">
+    <span class="ray-hint">нажми, чтобы продолжить</span>
+  </section>
+  <section class="ray-slide ray-pic" style="--pic:url('assets/cat-dog.jpg')">
+    <img src="assets/cat-dog.jpg" alt="У каждого чёрного кота должен быть свой золотистый ретривер" draggable="false">
+    <span class="ray-hint">нажми, чтобы продолжить</span>
   </section>
   <section class="ray-slide ray-sun">
     <div class="sun-wrap">
@@ -1611,14 +1630,16 @@
     { slide: 0, ms: 2800 },
     { slide: 1, ms: 2800 },
     { slide: 2, ms: 2800 },
-    { slide: 3, photo: 0, ms: 0 },
-    { slide: 3, photo: 1, ms: 0 },
-    { slide: 3, photo: 2, ms: 0 },
-    { slide: 3, photo: 3, ms: 0 },
-    { slide: 3, photo: 4, ms: 0 },
-    { slide: 3, photo: 5, ms: 0 },
-    { slide: 3, photo: 6, ms: 0 },
-    { slide: 3, photo: 7, ms: 0 }
+    { slide: 3, ms: 2800 },
+    { slide: 4, ms: 0 },
+    { slide: 5, photo: 0, ms: 0 },
+    { slide: 5, photo: 1, ms: 0 },
+    { slide: 5, photo: 2, ms: 0 },
+    { slide: 5, photo: 3, ms: 0 },
+    { slide: 5, photo: 4, ms: 0 },
+    { slide: 5, photo: 5, ms: 0 },
+    { slide: 5, photo: 6, ms: 0 },
+    { slide: 5, photo: 7, ms: 0 }
   ];
   let rayPos = -1;
   let rayOpen = false;
