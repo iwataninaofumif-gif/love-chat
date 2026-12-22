@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#dfe9f7">
 <title>Любимый</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90' fill='%23e0557f'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
@@ -557,12 +557,474 @@
     100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.1) rotate(var(--rot)); opacity: 0; }
   }
 
+  /* ---------- бонус: экраны из игры после котика ---------- */
+  .ray {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: none;
+    background: #05030f;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .ray.show { display: block; animation: rayFade .4s ease both; }
+  @keyframes rayFade { from { opacity: 0; } to { opacity: 1; } }
+
+  .ray-slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    place-items: center;
+    background: #05030f;
+  }
+  .ray-slide.on { display: grid; animation: raySlide .5s cubic-bezier(.2, 1.3, .35, 1) both; }
+  @keyframes raySlide {
+    from { opacity: 0; transform: scale(1.05); }
+    to { opacity: 1; transform: none; }
+  }
+  .ray-slide::before {
+    content: "";
+    position: absolute;
+    inset: -40px;
+    background: var(--pic) center / cover no-repeat;
+    filter: blur(28px) brightness(.45) saturate(1.1);
+    pointer-events: none;
+  }
+  .ray-slide img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+  }
+  .ray-hint {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 14px;
+    text-align: center;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 11px;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .62);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, .85);
+    pointer-events: none;
+    animation: hintPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes hintPulse {
+    0%, 100% { opacity: .4; }
+    50% { opacity: .9; }
+  }
+
+  /* ---------- финал: фото «ты, солнышко» ---------- */
+  .ray-sun {
+    background: radial-gradient(circle at 50% 35%, #ffe9d6 0%, #ffc9d8 48%, #f294b6 100%);
+  }
+  .ray-sun::before { display: none; }
+  .sun-wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 22px 18px 50px;
+  }
+  .sun-stack {
+    position: relative;
+    width: min(74vw, 380px);
+    height: min(54vh, 440px);
+  }
+  .ray-slide.on .sun-stack {
+    animation: stackIn .55s cubic-bezier(.2, 1.5, .35, 1) both;
+  }
+  @keyframes stackIn {
+    from { opacity: 0; transform: scale(.9) rotate(-3deg); }
+    to { opacity: 1; transform: none; }
+  }
+  .ray-sun .sun-photo {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    transform: translate(-50%, -50%) rotate(-1.5deg);
+    border-radius: 22px;
+    border: 7px solid #fff;
+    box-shadow: 0 24px 60px -20px rgba(120, 30, 70, .55), 0 0 0 1px rgba(255, 255, 255, .5);
+    background: #fff;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .ray-sun .sun-photo.away.left {
+    animation: sunSwipeLeft .62s cubic-bezier(.4, 0, .7, .5) forwards;
+  }
+  .ray-sun .sun-photo.away.right {
+    animation: sunSwipeRight .62s cubic-bezier(.4, 0, .7, .5) forwards;
+  }
+  @keyframes sunSwipeLeft {
+    0% { opacity: 1; transform: translate(-50%, -50%) rotate(-1.5deg) scale(1); }
+    100% { opacity: 0; transform: translate(-190%, -55%) rotate(-27deg) scale(.9); }
+  }
+  @keyframes sunSwipeRight {
+    0% { opacity: 1; transform: translate(-50%, -50%) rotate(-1.5deg) scale(1); }
+    100% { opacity: 0; transform: translate(90%, -55%) rotate(27deg) scale(.9); }
+  }
+
+  .sun-cap {
+    margin: 4px 0 0;
+    font-family: "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
+    font-size: clamp(26px, 7vw, 44px);
+    font-weight: 700;
+    color: #ff4f86;
+    text-shadow: 0 2px 0 #fff, 0 10px 26px rgba(255, 255, 255, .75);
+    transform: rotate(-2deg);
+    animation: capBeat 2.6s ease-in-out infinite;
+  }
+  @keyframes capBeat {
+    0%, 100% { transform: rotate(-2deg) scale(1); }
+    50% { transform: rotate(-2deg) scale(1.04); }
+  }
+
+  .cat.show {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .cat-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 9vh;
+    transform: translateX(-50%);
+    z-index: 7;
+    display: none;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(60, 20, 60, .8);
+    pointer-events: none;
+    animation: hintPulse 2.2s ease-in-out infinite;
+  }
+  .cat-hint.show { display: block; }
+
+  /* ---------- новогодний финал (в стиле сайта) ---------- */
+  .ny {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: var(--ny-vt, 0px);
+    height: var(--ny-vh, 100%);
+    z-index: 50;
+    display: none;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, .95) 0, rgba(255, 255, 255, 0) 42%),
+      radial-gradient(circle at 84% 88%, rgba(255, 214, 228, .9) 0, rgba(255, 214, 228, 0) 48%),
+      linear-gradient(160deg, #dfe9f7 0%, #e9eef9 46%, #fde8f0 100%);
+  }
+  .ny.show { display: block; animation: rayFade .5s ease both; }
+  .ny-step {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: max(22px, env(safe-area-inset-top)) 16px max(30px, env(safe-area-inset-bottom));
+    text-align: center;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .ny-step[hidden] { display: none; }
+  .ny-inner {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 560px);
+    margin: auto;
+    padding: 6px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .ny-eyebrow {
+    margin: 0 0 8px;
+    font-size: 11px;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    color: #8c9bbd;
+  }
+  .ny-title {
+    margin: 0 0 16px;
+    font-size: clamp(24px, 6vw, 38px);
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: var(--ink);
+  }
+  .ny-hint {
+    margin: 14px 0 0;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: hintPulse 2.4s ease-in-out infinite;
+  }
+  .ny-btn {
+    margin-top: 20px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    min-height: 48px;
+    padding: 14px 32px;
+    border-radius: 999px;
+    border: 0;
+    touch-action: manipulation;
+    color: #fff;
+    background: linear-gradient(135deg, #3797f0 0%, #7aa8f5 45%, #e0557f 100%);
+    box-shadow: 0 14px 30px -14px rgba(55, 151, 240, .65), 0 10px 26px -14px rgba(224, 85, 127, .55), inset 0 1px 0 rgba(255, 255, 255, .45);
+    transition: transform .2s ease, filter .2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ny-btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+  .ny-btn:active { transform: scale(.96); }
+  .ny-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+  .ny-btn[hidden] { display: none; }
+
+  /* снег */
+  .ny-snow { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; }
+  .ny-flurry {
+    position: absolute;
+    top: -30px;
+    left: var(--x);
+    line-height: 1;
+    font-size: var(--s);
+    color: var(--c, #fff);
+    text-shadow: 0 0 6px rgba(110, 160, 230, .75);
+    animation: nyFall var(--d) linear forwards;
+    will-change: transform;
+  }
+  @keyframes nyFall {
+    0% { transform: translate3d(0, -10vh, 0) rotate(0deg); opacity: 0; }
+    12% { opacity: var(--o); }
+    100% { transform: translate3d(var(--dx), 110vh, 0) rotate(var(--rot)); opacity: .15; }
+  }
+
+  /* шаг 1: ёлка */
+  .ny-tree-wrap {
+    width: min(58vw, 230px);
+    padding: 16px 30px 4px;
+    border-radius: 34px;
+    background: rgba(255, 255, 255, .55);
+    border: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 26px 60px -32px rgba(80, 100, 160, .55);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .2s ease;
+  }
+  .ny-tree-wrap:hover { transform: translateY(-2px); }
+  .ny-tree-wrap:active { transform: scale(.98); }
+  .ny-tree-svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .ny-bulb { opacity: .35; transition: opacity .2s; }
+  .ny-bulb.lit {
+    opacity: 1;
+    animation: nyBulb .5s cubic-bezier(.2, 1.6, .35, 1) both;
+    filter: drop-shadow(0 0 5px rgba(255, 210, 90, .9));
+  }
+  @keyframes nyBulb {
+    0% { opacity: .35; }
+    55% { opacity: 1; }
+    100% { opacity: 1; }
+  }
+  .ny-star-top { fill: #c7d0dc; transition: fill .3s; }
+  .ny-star-top.lit {
+    fill: #ffb703;
+    filter: drop-shadow(0 0 10px rgba(255, 183, 3, .85));
+    animation: nyStarPop .6s cubic-bezier(.2, 1.6, .35, 1) both;
+  }
+  @keyframes nyStarPop { 0% { opacity: .5; } 60% { opacity: 1; } 100% { opacity: 1; } }
+
+  .ny-message {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: grid;
+    place-items: center;
+    padding: 22px 18px;
+    background: rgba(235, 240, 250, .62);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    animation: rayFade .4s ease both;
+  }
+  .ny-message[hidden] { display: none; }
+  .ny-card {
+    width: min(100%, 520px);
+    max-height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    padding: clamp(22px, 5vw, 36px);
+    border-radius: 26px;
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid #fff;
+    box-shadow: 0 34px 80px -40px rgba(70, 90, 150, .55);
+    animation: nyCardIn .55s cubic-bezier(.2, 1.4, .35, 1) both;
+  }
+  @keyframes nyCardIn {
+    from { opacity: 0; transform: translateY(26px) scale(.95); }
+    to { opacity: 1; transform: none; }
+  }
+  .ny-card p {
+    margin: 0;
+    text-align: left;
+    font-size: clamp(15px, 2.7vw, 18px);
+    line-height: 1.75;
+    color: var(--ink);
+  }
+  .ny-card .ny-btn { display: block; margin: 24px auto 0; }
+
+  /* шаг 2: письмо с желанием */
+  .ny-letter {
+    width: min(100%, 420px);
+    padding: 18px 22px;
+    border-radius: 22px;
+    background:
+      repeating-linear-gradient(to bottom, transparent 0 33px, rgba(160, 185, 225, .3) 33px 34px),
+      #fffdf8;
+    border: 1px solid #fff;
+    box-shadow: 0 26px 60px -32px rgba(80, 100, 160, .55);
+    text-align: left;
+  }
+  .ny-wish-input {
+    display: block;
+    width: 100%;
+    min-height: 132px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    outline: none;
+    resize: none;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    font: inherit;
+    font-size: 17px;
+    line-height: 34px;
+    color: var(--ink);
+    caret-color: var(--pink);
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .ny-wish-input::placeholder { color: #9aa6bd; }
+  .ny-wish-input.shake { animation: nyShake .4s ease; }
+  @keyframes nyShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+  .ny-wish.wished .ny-letter {
+    pointer-events: none;
+    animation: nyLetterFly .7s cubic-bezier(.4, 0, .7, .5) forwards;
+  }
+  @keyframes nyLetterFly {
+    0% { transform: translateY(0) rotate(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-38vh) rotate(-10deg) scale(.5); opacity: 0; }
+  }
+  .ny-wish.sent-done .ny-letter { display: none; }
+  .ny-wish.wished .ny-send,
+  .ny-wish.wished .ny-hint { display: none; }
+  .ny-flake {
+    display: none;
+    width: clamp(78px, 20vw, 104px);
+    filter: drop-shadow(0 8px 16px rgba(55, 151, 240, .35));
+  }
+  .ny-flake svg { display: block; width: 100%; height: auto; }
+  @keyframes nyFlakeSpin { to { transform: rotate(360deg); } }
+  .ny-wish.wished .ny-flake {
+    display: block;
+    animation: nyFlakeIn .8s cubic-bezier(.2, 1.5, .35, 1) both, nyFlakeSpin 10s linear 1s infinite;
+  }
+  @keyframes nyFlakeIn {
+    0% { opacity: 0; transform: scale(.2) rotate(-90deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  .ny-wish-cap {
+    display: none;
+    margin: 16px 0 0;
+    max-width: 30ch;
+    font-size: clamp(15px, 2.7vw, 18px);
+    line-height: 1.55;
+    color: var(--pink);
+    font-weight: 600;
+  }
+  .ny-wish.wished .ny-wish-cap { display: block; animation: rayFade .5s ease .4s both; }
+  .ny-wish.wished .ny-btn { animation: rayFade .5s ease .55s both; }
+
+  /* телефон: открыта клавиатура — ужимаем письмо, чтобы всё влезло над ней */
+  .ny.kbd .ny-step { padding-top: 8px; padding-bottom: 8px; }
+  .ny.kbd .ny-eyebrow, .ny.kbd .ny-hint { display: none; }
+  .ny.kbd .ny-title { margin-bottom: 8px; font-size: 20px; }
+  .ny.kbd .ny-letter { padding: 8px 16px; border-radius: 18px; }
+  .ny.kbd .ny-wish-input { min-height: 102px; font-size: 16px; }
+  .ny.kbd .ny-send { margin-top: 10px; padding: 12px 28px; }
+
+  /* шаг 3: финал */
+  .ny-fireworks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .ny-final-title {
+    margin: 0;
+    font-size: clamp(34px, 9vw, 68px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: .01em;
+    background: linear-gradient(100deg, #3797f0 0%, #7f8ff0 35%, #e0557f 70%, #ff9a6b 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: nyShimmer 8s linear infinite;
+  }
+  @keyframes nyShimmer { to { background-position: 220% 0; } }
+  .ny-final-sub {
+    margin: 18px 0 0;
+    font-size: clamp(15px, 3vw, 20px);
+    font-weight: 500;
+    color: var(--pink);
+    letter-spacing: .02em;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .row { animation-duration: .01s; }
     .send.ready { animation: none; }
     .phone { transition-duration: .01s; }
     .after-text { transition-duration: .01s; transition-delay: 0s; }
     .gift.show, .cat.show { animation-duration: .01s; }
+    .ray-slide.on, .ray.show, .ray-slide.on .sun-stack { animation-duration: .01s; }
+    .ray-sun .sun-photo.away.left, .ray-sun .sun-photo.away.right { animation-duration: .01s; }
+    .ray-hint, .sun-cap, .cat-hint { animation: none; }
+    .ny, .ny * { animation-duration: .01s !important; animation-iteration-count: 1 !important; }
   }
 </style>
 </head>
@@ -667,6 +1129,102 @@
       </g>
     </svg>
   </div>
+  <div class="cat-hint" id="catHint">тыкни по котику</div>
+</div>
+
+<!-- бонус после котика: скрины из игры -->
+<div class="ray" id="ray" aria-hidden="true">
+  <section class="ray-slide" style="--pic:url('assets/ray-title.jpg')">
+    <img src="assets/ray-title.jpg" alt="Новый титул игрока: Казино всегда в выигрыше" draggable="false">
+    <span class="ray-hint">нажми, чтобы продолжить</span>
+  </section>
+  <section class="ray-slide" style="--pic:url('assets/ray-lobby.jpg')">
+    <img src="assets/ray-lobby.jpg" alt="Игровое лобби" draggable="false">
+    <span class="ray-hint">нажми, чтобы продолжить</span>
+  </section>
+  <section class="ray-slide" style="--pic:url('assets/ray-rank.jpg')">
+    <img src="assets/ray-rank.jpg" alt="Рэй в прайме — ранг 1" draggable="false">
+    <span class="ray-hint">нажми, чтобы закрыть</span>
+  </section>
+  <section class="ray-slide ray-sun">
+    <div class="sun-wrap">
+      <div class="sun-stack">
+        <img class="sun-photo" src="assets/sun-1.jpg" alt="Котик в шапке-ёлке" draggable="false">
+        <img class="sun-photo" src="assets/sun-2.jpg" alt="Котик в шарфе" draggable="false">
+        <img class="sun-photo" src="assets/sun-3.jpg" alt="Котик с большими глазами" draggable="false">
+        <img class="sun-photo" src="assets/sun-4.jpg" alt="Котик под одеялом с игрушкой" draggable="false">
+        <img class="sun-photo" src="assets/sun-5.jpg" alt="Котик машет лапкой" draggable="false">
+        <img class="sun-photo" src="assets/sun-6.jpg" alt="Котик с поднятой лапкой" draggable="false">
+        <img class="sun-photo" src="assets/sun-7.jpg" alt="Котик показывает язык" draggable="false">
+        <img class="sun-photo" src="assets/sun-8.jpg" alt="Котик с лапками вверх" draggable="false">
+      </div>
+      <p class="sun-cap">ты, солнышко</p>
+    </div>
+    <span class="ray-hint">нажми, чтобы листать</span>
+  </section>
+</div>
+
+<!-- новогодний финал: ёлка → письмо с желанием → «С Новым годом» -->
+<div class="ny" id="ny" aria-hidden="true">
+  <div class="ny-snow" id="nySnow"></div>
+
+  <section class="ny-step ny-tree" id="nyTree">
+    <div class="ny-inner">
+      <p class="ny-eyebrow">почти всё</p>
+      <h2 class="ny-title">Зажги ёлку</h2>
+      <div class="ny-tree-wrap" id="nyTreeTap" role="button" tabindex="0" aria-label="Нажимай на ёлку">
+        <svg class="ny-tree-svg" id="nyTreeSvg" viewBox="0 0 260 330" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="130" cy="310" rx="80" ry="11" fill="rgba(70, 100, 150, .16)"/>
+          <rect x="112" y="262" width="36" height="46" rx="5" fill="#9b6b45"/>
+          <path d="M130 34 L172 108 L88 108 Z" fill="#2fa56b"/>
+          <path d="M130 88 L192 180 L68 180 Z" fill="#278f5d"/>
+          <path d="M130 150 L214 262 L46 262 Z" fill="#1f7a4f"/>
+          <path class="ny-star-top" id="nyStarTop" d="M130 2 L135.3 16.7 L150.9 17.2 L138.6 26.8 L142.9 41.8 L130 33 L117.1 41.8 L121.4 26.8 L109.1 17.2 L124.7 16.7 Z"/>
+        </svg>
+      </div>
+      <p class="ny-hint" id="nyTreeHint">тапай по ёлке — 5 раз</p>
+    </div>
+
+    <div class="ny-message" id="nyMessage" hidden>
+      <div class="ny-card">
+        <p>Я благодарен тому, что встретил тебя в этом году. Мне нравится твой голос и смех. Люблю твои шутки, твою бодрящую поддержку и желание помочь мне. Я люблю тебя и хочу встретить каждый новый год вместе с тобой в этой жизни.</p>
+        <button class="ny-btn" id="nyToWish" type="button">Дальше →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ny-step ny-wish" id="nyWish" hidden>
+    <div class="ny-inner">
+      <p class="ny-eyebrow">и последнее</p>
+      <h2 class="ny-title">Загадай желание</h2>
+      <div class="ny-letter" id="nyLetter">
+        <textarea class="ny-wish-input" id="nyWishInput" rows="4" maxlength="400" placeholder="Напиши здесь своё желание…" aria-label="Твоё желание"></textarea>
+      </div>
+      <button class="ny-btn ny-send" id="nySendWish" type="button">Загадать ✨</button>
+      <p class="ny-hint" id="nyWishHint">это только твоё — никто не прочитает</p>
+      <div class="ny-flake" id="nyFlake" aria-hidden="true">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="#6aa8f0" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M50 8V92M38 20l12 12 12-12M38 80l12-12 12 12"/>
+            <path d="M50 8V92M38 20l12 12 12-12M38 80l12-12 12 12" transform="rotate(60 50 50)"/>
+            <path d="M50 8V92M38 20l12 12 12-12M38 80l12-12 12 12" transform="rotate(120 50 50)"/>
+          </g>
+          <circle cx="50" cy="50" r="6" fill="#e0557f"/>
+        </svg>
+      </div>
+      <p class="ny-wish-cap">Желание загадано — пусть обязательно сбудется ✨</p>
+      <button class="ny-btn" id="nyToFinal" type="button" hidden>Дальше →</button>
+    </div>
+  </section>
+
+  <section class="ny-step ny-final" id="nyFinal" hidden>
+    <canvas class="ny-fireworks" id="nyFireworks"></canvas>
+    <div class="ny-inner">
+      <h2 class="ny-final-title">С Новым годом,<br>солнышко!</h2>
+      <p class="ny-final-sub">Я люблю тебя ❤️</p>
+      <button class="ny-btn" id="nyAgain" type="button">ещё раз</button>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -1040,6 +1598,82 @@
     }
   }
 
+  /* ---------- бонус после котика: скрины игры → фото «ты, солнышко» ---------- */
+  const rayEl = document.getElementById("ray");
+  const raySlides = Array.from(rayEl.querySelectorAll(".ray-slide"));
+  const sunPhotos = Array.from(rayEl.querySelectorAll(".sun-photo"));
+  const catHintEl = document.getElementById("catHint");
+  const raySunHint = rayEl.querySelector(".ray-sun .ray-hint");
+  sunPhotos.forEach((p, i) => { p.style.zIndex = String(100 - i); });
+
+  /* у фото ms: 0 — листаются только по нажатию */
+  const RAY_TIMELINE = [
+    { slide: 0, ms: 2800 },
+    { slide: 1, ms: 2800 },
+    { slide: 2, ms: 2800 },
+    { slide: 3, photo: 0, ms: 0 },
+    { slide: 3, photo: 1, ms: 0 },
+    { slide: 3, photo: 2, ms: 0 },
+    { slide: 3, photo: 3, ms: 0 },
+    { slide: 3, photo: 4, ms: 0 },
+    { slide: 3, photo: 5, ms: 0 },
+    { slide: 3, photo: 6, ms: 0 },
+    { slide: 3, photo: 7, ms: 0 }
+  ];
+  let rayPos = -1;
+  let rayOpen = false;
+  let rayTimer = null;
+
+  function rayGo(pos) {
+    clearTimeout(rayTimer);
+    if (pos >= RAY_TIMELINE.length) { rayClose(); return; }
+    rayPos = pos;
+    const step = RAY_TIMELINE[pos];
+    raySlides.forEach((s, k) => s.classList.toggle("on", k === step.slide));
+    if (typeof step.photo === "number") {
+      const prev = sunPhotos[step.photo - 1];
+      if (prev) prev.classList.add("away", step.photo % 2 === 0 ? "right" : "left");
+      if (raySunHint) {
+        raySunHint.textContent = step.photo === sunPhotos.length - 1
+          ? "нажми, чтобы закрыть"
+          : "нажми, чтобы листать";
+      }
+    }
+    if (step.ms > 0) {
+      const my = pos;
+      rayTimer = setTimeout(() => {
+        if (rayOpen && rayPos === my) rayGo(my + 1);
+      }, step.ms);
+    }
+  }
+
+  function showRay() {
+    if (rayOpen) return;
+    rayOpen = true;
+    rayEl.classList.add("show");
+    rayGo(0);
+  }
+
+  function rayClose() {
+    rayOpen = false;
+    clearTimeout(rayTimer);
+    rayEl.classList.remove("show");
+    startNewYear();
+  }
+
+  rayEl.addEventListener("click", () => {
+    if (!rayOpen) return;
+    const step = RAY_TIMELINE[rayPos];
+    if (step && step.photo === sunPhotos.length - 1) {
+      // последнее фото — смахиваем и закрываем
+      const last = sunPhotos[step.photo];
+      if (last) last.classList.add("away", step.photo % 2 === 0 ? "right" : "left");
+      rayTimer = setTimeout(() => rayGo(rayPos + 1), 620);
+      return;
+    }
+    rayGo(rayPos + 1);
+  });
+
   giftEl.addEventListener("click", () => {
     if (!giftShown || giftOpened) return;
     giftOpened = true;
@@ -1048,9 +1682,249 @@
     schedule(() => {
       catEl.classList.add("show");
       burstSparkles();
+      catHintEl.classList.add("show");
     }, 170);
     schedule(() => giftEl.classList.add("hide"), 520);
   });
+
+  /* продолжение — только после тычка по котику */
+  catEl.addEventListener("click", () => {
+    if (!giftOpened || rayOpen) return;
+    catHintEl.classList.remove("show");
+    showRay();
+  });
+
+  /* ---------- новогодний финал: ёлка → письмо с желанием → «С Новым годом» ---------- */
+  const nyEl = document.getElementById("ny");
+  const nySnow = document.getElementById("nySnow");
+  const nySteps = {
+    tree: document.getElementById("nyTree"),
+    wish: document.getElementById("nyWish"),
+    final: document.getElementById("nyFinal")
+  };
+  const nyTreeTap = document.getElementById("nyTreeTap");
+  const nyMessage = document.getElementById("nyMessage");
+  const nyTreeHint = document.getElementById("nyTreeHint");
+  const nyToFinal = document.getElementById("nyToFinal");
+  const nyStarTop = document.getElementById("nyStarTop");
+  const nyWishInput = document.getElementById("nyWishInput");
+  const nySendWish = document.getElementById("nySendWish");
+  const nyLetter = document.getElementById("nyLetter");
+  let nyStarted = false;
+  let snowTimer = null;
+
+  /* телефон: слой под видимую область (клавиатура, адресная строка) и компактный режим при вводе */
+  const nyVv = window.visualViewport;
+  function syncNyView() {
+    if (nyVv) {
+      document.documentElement.style.setProperty("--ny-vh", nyVv.height + "px");
+      document.documentElement.style.setProperty("--ny-vt", nyVv.offsetTop + "px");
+    }
+    const keyboard = nyVv
+      ? (window.innerHeight - nyVv.height > 100 || nyVv.height < 560)
+      : window.innerHeight < 560;
+    const typing = document.activeElement === nyWishInput &&
+      !nySteps.wish.hidden && !nySteps.wish.classList.contains("wished");
+    nyEl.classList.toggle("kbd", !!(keyboard && typing));
+  }
+  if (nyVv) {
+    nyVv.addEventListener("resize", syncNyView);
+    nyVv.addEventListener("scroll", syncNyView);
+  }
+  window.addEventListener("resize", syncNyView);
+  window.addEventListener("orientationchange", () => setTimeout(syncNyView, 250));
+  nyWishInput.addEventListener("focus", syncNyView);
+  nyWishInput.addEventListener("blur", () => {
+    nyEl.classList.remove("kbd");
+    setTimeout(syncNyView, 80);
+  });
+
+  /* гирлянды на ёлке: 5 групп по 3 лампочки */
+  (function buildLights() {
+    const svg = document.getElementById("nyTreeSvg");
+    const groups = [
+      { color: "#ffb703", pts: [[116, 74], [144, 74], [130, 54]] },
+      { color: "#ff6b6b", pts: [[104, 126], [156, 126], [130, 112]] },
+      { color: "#3797f0", pts: [[86, 166], [174, 166], [130, 156]] },
+      { color: "#9b6bff", pts: [[76, 214], [184, 214], [130, 202]] },
+      { color: "#2fbf71", pts: [[62, 254], [198, 254], [130, 248]] }
+    ];
+    groups.forEach((g, gi) => {
+      const grp = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      grp.setAttribute("class", "ny-grp");
+      grp.dataset.group = String(gi);
+      g.pts.forEach(([x, y]) => {
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("class", "ny-bulb");
+        c.setAttribute("cx", x);
+        c.setAttribute("cy", y);
+        c.setAttribute("r", "6");
+        c.setAttribute("fill", g.color);
+        grp.appendChild(c);
+      });
+      svg.appendChild(grp);
+    });
+  })();
+
+  function nyShow(step) {
+    Object.keys(nySteps).forEach((k) => { nySteps[k].hidden = nySteps[k] !== step; });
+    syncNyView();
+  }
+
+  function startNewYear() {
+    if (nyStarted) return;
+    nyStarted = true;
+    nyEl.classList.add("show");
+    nyShow(nySteps.tree);
+    startSnow();
+  }
+
+  function startSnow() {
+    if (snowTimer) return;
+    const chars = ["❄", "❅", "❆", "•"];
+    const colors = ["#ffffff", "#ffffff", "#9fc3f2"];
+    snowTimer = setInterval(() => {
+      if (document.hidden) return;
+      const f = document.createElement("span");
+      f.className = "ny-flurry";
+      f.textContent = chars[Math.floor(Math.random() * chars.length)];
+      f.style.setProperty("--x", (Math.random() * 100).toFixed(1) + "vw");
+      f.style.setProperty("--s", (9 + Math.random() * 15).toFixed(0) + "px");
+      f.style.setProperty("--o", (0.45 + Math.random() * 0.5).toFixed(2));
+      f.style.setProperty("--d", (6 + Math.random() * 7).toFixed(1) + "s");
+      f.style.setProperty("--dx", ((Math.random() * 2 - 1) * 90).toFixed(0) + "px");
+      f.style.setProperty("--rot", ((Math.random() * 2 - 1) * 360).toFixed(0) + "deg");
+      f.style.setProperty("--c", colors[Math.floor(Math.random() * colors.length)]);
+      nySnow.appendChild(f);
+      f.addEventListener("animationend", () => f.remove());
+    }, 220);
+  }
+
+  /* ёлка: 5 тапов — на пятом вылетает послание */
+  let treeTaps = 0;
+  function tapTree() {
+    if (treeTaps >= 5 || nySteps.tree.hidden || !nyMessage.hidden) return;
+    const grp = nyTreeTap.querySelectorAll(".ny-grp")[treeTaps];
+    if (grp) grp.querySelectorAll(".ny-bulb").forEach((b) => b.classList.add("lit"));
+    treeTaps++;
+    if (treeTaps >= 5) {
+      nyStarTop.classList.add("lit");
+      nyTreeHint.textContent = "✨";
+      setTimeout(() => { nyMessage.hidden = false; }, 480);
+    } else {
+      nyTreeHint.textContent = "ещё " + (5 - treeTaps) + "…";
+    }
+  }
+  nyTreeTap.addEventListener("click", tapTree);
+  nyTreeTap.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tapTree(); }
+  });
+  document.getElementById("nyToWish").addEventListener("click", () => {
+    nyShow(nySteps.wish);
+    /* фокус прямо в обработчике тапа — иначе iOS не откроет клавиатуру */
+    try { nyWishInput.focus({ preventScroll: true }); } catch (err) { nyWishInput.focus(); }
+    syncNyView();
+  });
+
+  /* желание: пишет сама, никуда не сохраняется и никому не показывается */
+  function sendWish() {
+    if (nySteps.wish.classList.contains("wished")) return;
+    if (!nyWishInput.value.trim()) {
+      nyWishInput.classList.remove("shake");
+      void nyWishInput.offsetWidth;
+      nyWishInput.classList.add("shake");
+      nyWishInput.focus();
+      return;
+    }
+    nyWishInput.value = ""; // стираем сразу: желание никуда не уходит
+    nyWishInput.blur();
+    nyEl.classList.remove("kbd");
+    nySteps.wish.classList.add("wished");
+  }
+  nySendWish.addEventListener("click", sendWish);
+  nyWishInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); sendWish(); }
+  });
+  nyLetter.addEventListener("animationend", () => {
+    if (nySteps.wish.classList.contains("wished")) {
+      nySteps.wish.classList.add("sent-done");
+      nyToFinal.hidden = false;
+    }
+  });
+
+  document.getElementById("nyToFinal").addEventListener("click", () => {
+    nyShow(nySteps.final);
+    startFireworks();
+  });
+  document.getElementById("nyAgain").addEventListener("click", () => location.reload());
+
+  /* салют на финальном экране */
+  let fireworksStarted = false;
+  function startFireworks() {
+    const calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (fireworksStarted || calm) return;
+    fireworksStarted = true;
+    const canvas = document.getElementById("nyFireworks");
+    const ctx = canvas.getContext("2d");
+    const colors = ["#3797f0", "#e0557f", "#ffb703", "#9b6bff", "#ff5c7a", "#2fbf71", "#ff8a3d"];
+    const parts = [];
+    let w = 0, h = 0, last = 0;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth;
+      h = canvas.clientHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+
+    function burst(x, y) {
+      const c1 = colors[Math.floor(Math.random() * colors.length)];
+      const c2 = colors[Math.floor(Math.random() * colors.length)];
+      const n = 42;
+      for (let i = 0; i < n; i++) {
+        const a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+        const sp = 1.4 + Math.random() * 3.2;
+        parts.push({
+          x, y,
+          vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+          life: 1, decay: 0.01 + Math.random() * 0.012,
+          size: 1.8 + Math.random() * 1.8,
+          color: Math.random() < 0.5 ? c1 : c2
+        });
+      }
+    }
+
+    function frame(t) {
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0, 0, 0, 0.16)";
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "source-over";
+      for (let i = parts.length - 1; i >= 0; i--) {
+        const p = parts[i];
+        p.x += p.vx; p.y += p.vy;
+        p.vy += 0.03; p.vx *= 0.992; p.vy *= 0.992;
+        p.life -= p.decay;
+        if (p.life <= 0) { parts.splice(i, 1); continue; }
+        ctx.globalAlpha = Math.max(p.life, 0);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (t - last > 750) {
+        last = t;
+        burst(w * (0.14 + Math.random() * 0.72), h * (0.14 + Math.random() * 0.4));
+      }
+      requestAnimationFrame(frame);
+    }
+
+    burst(w * 0.5, h * 0.3);
+    requestAnimationFrame(frame);
+  }
 
   /* первый запуск */
   addDay();
