@@ -601,6 +601,25 @@
     -webkit-user-drag: none;
     pointer-events: none;
   }
+  /* игровые скрины — карточкой по центру: не на весь экран и целиком, без обрезки */
+  .ray-slide.ray-shot {
+    display: none;
+    place-items: center;
+    padding: 18px 16px 46px;
+    background: radial-gradient(circle at 50% 38%, #1c2748 0%, #0b101f 62%, #05030f 100%);
+  }
+  .ray-slide.ray-shot.on { display: grid; }
+  .ray-slide.ray-shot::before { display: none; }
+  .ray-slide.ray-shot img {
+    width: auto;
+    height: auto;
+    max-width: min(100%, 760px);
+    max-height: min(60vh, 100%);
+    object-fit: contain;
+    border-radius: 16px;
+    background: #05030f;
+    box-shadow: 0 20px 54px -14px rgba(0, 0, 0, .75), 0 0 0 1px rgba(255, 255, 255, .09);
+  }
   .ray-slide.ray-pic::after {
     content: "";
     position: absolute;
@@ -1145,19 +1164,19 @@
 
 <!-- бонус после котика: скрины из игры -->
 <div class="ray" id="ray" aria-hidden="true">
-  <section class="ray-slide" style="--pic:url('assets/ray-title.jpg')">
+  <section class="ray-slide ray-shot" style="--pic:url('assets/ray-title.jpg')">
     <img src="assets/ray-title.jpg" alt="Новый титул игрока: Казино всегда в выигрыше" draggable="false">
     <span class="ray-hint">нажми, чтобы продолжить</span>
   </section>
-  <section class="ray-slide" style="--pic:url('assets/ray-lobby.jpg')">
+  <section class="ray-slide ray-shot" style="--pic:url('assets/ray-lobby.jpg')">
     <img src="assets/ray-lobby.jpg" alt="Игровое лобби" draggable="false">
     <span class="ray-hint">нажми, чтобы продолжить</span>
   </section>
-  <section class="ray-slide" style="--pic:url('assets/ray-rank.jpg')">
+  <section class="ray-slide ray-shot" style="--pic:url('assets/ray-rank.jpg')">
     <img src="assets/ray-rank.jpg" alt="Рэй в прайме — ранг 1" draggable="false">
     <span class="ray-hint">нажми, чтобы продолжить</span>
   </section>
-  <section class="ray-slide ray-pic" style="--pic:url('assets/ray-cat.jpg')">
+  <section class="ray-slide ray-shot" style="--pic:url('assets/ray-cat.jpg')">
     <img src="assets/ray-cat.jpg" alt="Котёнок в игре" draggable="false">
     <span class="ray-hint">нажми, чтобы продолжить</span>
   </section>
