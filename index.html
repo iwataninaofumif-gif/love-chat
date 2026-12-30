@@ -895,39 +895,219 @@
     inset: 0;
     z-index: 4;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
     padding: 22px 18px;
     background: rgba(235, 240, 250, .62);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
-    animation: rayFade .4s ease both;
-  }
-  .ny-message[hidden] { display: none; }
-  .ny-card {
-    width: min(100%, 520px);
-    max-height: 100%;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
-    padding: clamp(22px, 5vw, 36px);
-    border-radius: 26px;
-    background: rgba(255, 255, 255, .92);
-    border: 1px solid #fff;
-    box-shadow: 0 34px 80px -40px rgba(70, 90, 150, .55);
-    animation: nyCardIn .55s cubic-bezier(.2, 1.4, .35, 1) both;
+    animation: rayFade .4s ease both;
   }
+  .ny-message[hidden] { display: none; }
   @keyframes nyCardIn {
     from { opacity: 0; transform: translateY(26px) scale(.95); }
     to { opacity: 1; transform: none; }
   }
-  .ny-card p {
-    margin: 0;
-    text-align: left;
-    font-size: clamp(15px, 2.7vw, 18px);
-    line-height: 1.75;
+
+  /* письмо от меня: конверт → по тапу открывается фото рукописного письма */
+  .ny-mail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: nyCardIn .55s cubic-bezier(.2, 1.4, .35, 1) both;
+  }
+  .ny-mail[hidden] { display: none; }
+  .ny-mail-cap {
+    margin: 22px 0 0;
+    font-size: clamp(17px, 4vw, 22px);
+    font-weight: 700;
     color: var(--ink);
   }
-  .ny-card .ny-btn { display: block; margin: 24px auto 0; }
+  .ny-mail-hint {
+    margin: 8px 0 0;
+    font-size: 12px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    animation: hintPulse 2.4s ease-in-out infinite;
+  }
+  .ny-envelope {
+    position: relative;
+    width: min(72vw, 280px);
+    aspect-ratio: 3 / 2;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    perspective: 700px;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .15s ease;
+  }
+  .ny-envelope:active { transform: scale(.97); }
+  .ny-env-body,
+  .ny-env-paper,
+  .ny-env-front,
+  .ny-env-flap {
+    position: absolute;
+  }
+  .ny-env-body {
+    inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(160deg, #f4e4c5 0%, #e7d0a8 100%);
+    box-shadow: 0 24px 50px -22px rgba(80, 70, 60, .55), 0 0 0 1px rgba(255, 255, 255, .5) inset;
+  }
+  .ny-env-paper {
+    left: 7%;
+    right: 7%;
+    top: 10%;
+    height: 80%;
+    border-radius: 8px;
+    background: linear-gradient(#ffffff, #f7f3e8);
+    box-shadow: 0 2px 8px rgba(90, 70, 40, .18);
+    transform: translateY(10%);
+    transition: transform .45s ease;
+  }
+  .ny-env-front {
+    inset: 0;
+    background: linear-gradient(165deg, #fffaf0 0%, #f6e8cd 100%);
+    clip-path: polygon(0 46%, 50% 76%, 100% 46%, 100% 100%, 0 100%);
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 1px 0 rgba(140, 110, 70, .2) inset;
+  }
+  .ny-env-flap {
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 62%;
+    background: linear-gradient(170deg, #fffdf7 0%, #f1e0bf 100%);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    border-radius: 14px 14px 0 0;
+    transform-origin: top center;
+    transition: transform .5s ease;
+    z-index: 3;
+    backface-visibility: hidden;
+  }
+  .ny-env-seal {
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    z-index: 4;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #f395b4 0%, #e0557f 55%, #b83d64 100%);
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    box-shadow: 0 6px 14px -4px rgba(150, 40, 80, .6), 0 0 0 3px rgba(255, 255, 255, .45) inset;
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .ny-mail.open .ny-env-flap { transform: rotateX(180deg); }
+  .ny-mail.open .ny-env-seal { opacity: 0; transform: scale(.4); }
+  .ny-mail.open .ny-env-paper { transform: translateY(-18%); }
+  .ny-mail.open .ny-envelope { animation: nyEnvAway .45s ease .5s forwards; }
+  .ny-mail.open .ny-mail-cap,
+  .ny-mail.open .ny-mail-hint { opacity: 0; transition: opacity .3s ease; }
+  @keyframes nyEnvAway {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: translateY(16px) scale(.94); }
+  }
+
+  .ny-letterbox {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: nyCardIn .5s cubic-bezier(.2, 1.4, .35, 1) both;
+  }
+  .ny-letterbox .ny-mail-hint {
+    max-width: 100%;
+    text-align: center;
+    line-height: 1.6;
+    letter-spacing: .14em;
+  }
+  .ny-letterbox[hidden] { display: none; }
+  .ny-letter-photo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(100%, 480px);
+    max-height: min(64vh, 100%);
+    border-radius: 16px;
+    border: 6px solid #fff;
+    box-shadow: 0 26px 60px -28px rgba(70, 80, 130, .6);
+    cursor: zoom-in;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .ny-letterbox .ny-btn { margin-top: 14px; }
+  .ny-letterbox .ny-mail-hint { animation: none; margin-top: 12px; }
+
+  /* просмотр письма крупно */
+  .ny-zoom {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    background: rgba(16, 22, 34, .9);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    animation: rayFade .25s ease both;
+  }
+  .ny-zoom[hidden] { display: none; }
+  .ny-zoom-scroll {
+    position: absolute;
+    inset: 46px 12px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .ny-zoom-scroll img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    margin: auto;
+    border-radius: 10px;
+    cursor: zoom-in;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .ny-zoom-scroll.zoomed { display: block; }
+  .ny-zoom-scroll.zoomed img {
+    max-width: none;
+    max-height: none;
+    width: 210%;
+    margin: 0;
+    cursor: zoom-out;
+  }
+  .ny-zoom-close {
+    position: absolute;
+    top: max(8px, env(safe-area-inset-top));
+    right: 12px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .18);
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
 
   /* шаг 2: письмо с желанием */
   .ny-letter {
@@ -1224,9 +1404,27 @@
     </div>
 
     <div class="ny-message" id="nyMessage" hidden>
-      <div class="ny-card">
-        <p>Я благодарен тому, что встретил тебя в этом году. Мне нравится твой голос и смех. Люблю твои шутки, твою бодрящую поддержку и желание помочь мне. Я люблю тебя и хочу встретить каждый новый год вместе с тобой в этой жизни.</p>
+      <div class="ny-mail" id="nyMail">
+        <button class="ny-envelope" id="nyEnvelope" type="button" aria-label="Открыть письмо">
+          <span class="ny-env-body"></span>
+          <span class="ny-env-paper"></span>
+          <span class="ny-env-front"></span>
+          <span class="ny-env-flap"></span>
+          <span class="ny-env-seal" aria-hidden="true">❤</span>
+        </button>
+        <p class="ny-mail-cap">тебе письмо</p>
+        <p class="ny-mail-hint">нажми, чтобы открыть</p>
+      </div>
+      <div class="ny-letterbox" id="nyLetterBox" hidden>
+        <img class="ny-letter-photo" id="nyLetterPhoto" src="assets/letter.jpg" alt="Письмо от меня" draggable="false">
+        <p class="ny-mail-hint">нажми на письмо, чтобы рассмотреть</p>
         <button class="ny-btn" id="nyToWish" type="button">Дальше →</button>
+      </div>
+      <div class="ny-zoom" id="nyZoom" hidden>
+        <button class="ny-zoom-close" id="nyZoomClose" type="button" aria-label="Закрыть">×</button>
+        <div class="ny-zoom-scroll" id="nyZoomScroll">
+          <img src="assets/letter.jpg" alt="Письмо от меня" draggable="false">
+        </div>
       </div>
     </div>
   </section>
@@ -1859,6 +2057,42 @@
   nyTreeTap.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tapTree(); }
   });
+
+  /* конверт: тап — открывается фото рукописного письма */
+  const nyMail = document.getElementById("nyMail");
+  const nyEnvelope = document.getElementById("nyEnvelope");
+  const nyLetterBox = document.getElementById("nyLetterBox");
+  const nyLetterPhoto = document.getElementById("nyLetterPhoto");
+  const nyZoom = document.getElementById("nyZoom");
+  const nyZoomScroll = document.getElementById("nyZoomScroll");
+  nyEnvelope.addEventListener("click", () => {
+    if (nyMail.classList.contains("open")) return;
+    nyMail.classList.add("open");
+    setTimeout(() => {
+      nyMail.hidden = true;
+      nyLetterBox.hidden = false;
+    }, 950);
+  });
+
+  /* письмо крупно: тап по фото — увеличить/уменьшить, крестик или фон — закрыть */
+  nyLetterPhoto.addEventListener("click", () => {
+    nyZoomScroll.classList.remove("zoomed");
+    nyZoom.hidden = false;
+  });
+  nyZoomScroll.addEventListener("click", (e) => {
+    if (e.target === nyZoomScroll || e.target.tagName === "IMG") {
+      nyZoomScroll.classList.toggle("zoomed");
+    }
+  });
+  function closeNyZoom() {
+    nyZoom.hidden = true;
+    nyZoomScroll.classList.remove("zoomed");
+  }
+  document.getElementById("nyZoomClose").addEventListener("click", closeNyZoom);
+  nyZoom.addEventListener("click", (e) => {
+    if (e.target === nyZoom) closeNyZoom();
+  });
+
   document.getElementById("nyToWish").addEventListener("click", () => {
     nyShow(nySteps.wish);
     /* фокус прямо в обработчике тапа — иначе iOS не откроет клавиатуру */
